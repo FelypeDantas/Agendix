@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Agendix - Sistema de Reservas</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1>Agendix</h1>
+  <p>Gerencie Salas, Usuários e Reservas</p>
+
+  <section id="salas">
+    <h2>Salas</h2>
+    <form id="formSala">
+      <input type="text" id="nomeSala" placeholder="Nome da Sala" required>
+      <input type="number" id="capacidadeSala" placeholder="Capacidade" required>
+      <button type="submit">Adicionar Sala</button>
+    </form>
+    <ul id="listaSalas"></ul>
+  </section>
+
+  <section id="usuarios">
+    <h2>Usuários</h2>
+    <form id="formUsuario">
+      <input type="text" id="nomeUsuario" placeholder="Nome" required>
+      <input type="email" id="emailUsuario" placeholder="E-mail" required>
+      <input type="password" id="senhaUsuario" placeholder="Senha" required>
+      <button type="submit">Cadastrar Usuário</button>
+    </form>
+    <ul id="listaUsuarios"></ul>
+  </section>
+
+  <section id="reservas">
+    <h2>Reservas</h2>
+    <form id="formReserva">
+      <input type="number" id="idSala" placeholder="ID da Sala" required>
+      <input type="number" id="idUsuario" placeholder="ID do Usuário" required>
+      <input type="datetime-local" id="inicioReserva" required>
+      <input type="datetime-local" id="fimReserva" required>
+      <button type="submit">Reservar</button>
+    </form>
+    <ul id="listaReservas"></ul>
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
