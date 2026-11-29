@@ -1,13 +1,20 @@
 package com.felype.Agendix.dto;
 
-import com.felype.Agendix.model.Reserva.Status;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
-public record ReservaDTO(
-        Integer id,
+public record ReservaCadastroDTO(
+
+        @NotNull(message = "A sala é obrigatória.")
         Integer salaId,
+
+        @NotNull(message = "O usuário é obrigatório.")
         Integer usuarioId,
+
+        @NotNull(message = "A data de início é obrigatória.")
         LocalDateTime inicio,
-        LocalDateTime fim,
-        Status status
+
+        @NotNull(message = "A data de término é obrigatória.")
+        LocalDateTime fim
+
 ) {}
