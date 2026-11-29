@@ -1,33 +1,40 @@
+
 package com.felype.Agendix.model;
 
 import jakarta.persistence.*;
+
 import java.time.LocalDateTime;
 import java.util.Objects;
 
-/**
- * Entidade que representa uma reserva feita por um usuário em uma sala específica.
- * Contém validações de domínio e política clara de conflito e cancelamento.
- */
 @Entity
-@Table(name = "reservas")
+@Table(
+    name = "reservas",
+    indexes = {
+        @Index(
+            name = "idx_reserva_conflito",
+            columnList = "sala_id, status, inicio, fim"
+        )
+    }
+)
 public class Reserva {
 
     public enum Status {
-        ATIVA, CANCELADA
+        ATIVA,
+        CANCELADA
     }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    // Relacionamento: muitas reservas pertencem a uma sala
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "sala_id")
+    // Muitas reservas podem pertencer a uma sala
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "sala_id", nullable = false)
     private Sala sala;
 
-    // Relacionamento: muitas reservas pertencem a um usuário
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "usuario_id")
+    // Muitas reservas podem pertencer a um usuário
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;
 
     @Column(nullable = false)
@@ -40,56 +47,101 @@ public class Reserva {
     @Column(nullable = false, length = 20)
     private Status status;
 
+    // Construtor exigido pelo JPA
     protected Reserva() {
-        // Construtor protegido exigido pelo JPA
     }
 
-    public Reserva(Sala sala, Usuario usuario, LocalDateTime inicio, LocalDateTime fim) {
-        this.sala = Objects.requireNonNull(sala, "A sala é obrigatória.");
-        this.usuario = Objects.requireNonNull(usuario, "O usuário é obrigatório.");
-        this.inicio = Objects.requireNonNull(inicio, "A data de início é obrigatória.");
-        this.fim = Objects.requireNonNull(fim, "A data de fim é obrigatória.");
+    // Construtor para criação de reservas
+    public Reserva(
+            Sala sala,
+            Usuario usuario,
+            LocalDateTime inicio,
+            LocalDateTime fim
+    ) {
+        this.sala = Objects.requireNonNull(
+            sala, "A sala é obrigatória."
+        );
+
+        this.usuario = Objects.requireNonNull(
+            usuario, "O usuário é obrigatório."
+        );
+
+        this.inicio = Objects.requireNonNull(
+            inicio, "A data de início é obrigatória."
+        );
+
+        this.fim = Objects.requireNonNull(
+            fim, "A data de fim é obrigatória."
+        );
 
         validarDominio();
+
         this.status = Status.ATIVA;
     }
 
     // ===== Validações de domínio =====
+
     private void validarDominio() {
+
         if (!sala.isAtiva()) {
-            throw new IllegalStateException("Não é possível reservar uma sala inativa.");
+            throw new IllegalStateException(
+                "Não é possível reservar uma sala inativa."
+            );
         }
 
         if (!inicio.isBefore(fim)) {
-            throw new IllegalArgumentException("A data de início deve ser anterior à data de fim.");
+            throw new IllegalArgumentException(
+                "A data de início deve ser anterior à data de fim."
+            );
         }
     }
 
     // ===== Política de conflito =====
-    /**
-     * Verifica se esta reserva conflita com outra na mesma sala.
-     * Intervalo semiaberto: [início, fim)
-     * - Fim == início → permitido
-     * - Início < fim → conflito
-     */
+
     public boolean conflitaCom(Reserva outra) {
-        if (this.status == Status.CANCELADA || outra.status == Status.CANCELADA) {
-            return false; // Reservas canceladas não participam de conflito
+
+        if (outra == null) {
+            throw new IllegalArgumentException(
+                "A reserva para comparação é obrigatória."
+            );
         }
 
-        if (!this.sala.getId().equals(outra.sala.getId())) {
-            return false; // Salas diferentes não conflitam
+        if (!this.estaAtiva() || !outra.estaAtiva()) {
+            return false;
         }
 
-        boolean sobrepoe = this.inicio.isBefore(outra.fim) && outra.inicio.isBefore(this.fim);
-        return sobrepoe;
+        if (!mesmaSala(outra)) {
+            return false;
+        }
+
+        return this.inicio.isBefore(outra.fim)
+                && outra.inicio.isBefore(this.fim);
+    }
+
+    private boolean mesmaSala(Reserva outra) {
+
+        if (this.sala == outra.sala) {
+            return true;
+        }
+
+        Integer idSalaAtual = this.sala.getId();
+        Integer idOutraSala = outra.sala.getId();
+
+        return idSalaAtual != null
+                && idOutraSala != null
+                && idSalaAtual.equals(idOutraSala);
     }
 
     // ===== Regras de estado =====
+
     public void cancelar() {
-        if (this.status == Status.CANCELADA) {
-            throw new IllegalStateException("A reserva já está cancelada.");
+
+        if (!estaAtiva()) {
+            throw new IllegalStateException(
+                "A reserva já está cancelada."
+            );
         }
+
         this.status = Status.CANCELADA;
     }
 
@@ -98,6 +150,7 @@ public class Reserva {
     }
 
     // ===== Getters =====
+
     public Integer getId() {
         return id;
     }
@@ -124,7 +177,13 @@ public class Reserva {
 
     @Override
     public String toString() {
-        return String.format("Reserva #%d [%s - %s] %s (%s)",
-                id, inicio, fim, sala.getNome(), status);
+        return String.format(
+            "Reserva #%s [%s - %s] %s (%s)",
+            id,
+            inicio,
+            fim,
+            sala.getNome(),
+            status
+        );
     }
 }
