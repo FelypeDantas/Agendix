@@ -1,14 +1,26 @@
+
 package com.felype.Agendix.dto;
 
 import jakarta.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
 /**
- * Request para criar reserva. Mantemos ids de sala e usuário aqui para simplicidade.
+ * Requisição para criação de uma reserva.
+ * Recebe os identificadores da sala e do usuário,
+ * além do intervalo desejado.
  */
 public record CreateReservaRequest(
-        @NotNull(message = "salaId é obrigatório") Integer salaId,
-        @NotNull(message = "usuarioId é obrigatório") Integer usuarioId,
-        @NotNull(message = "inicio é obrigatório") LocalDateTime inicio,
-        @NotNull(message = "fim é obrigatório") LocalDateTime fim
+
+        @NotNull(message = "A sala é obrigatória.")
+        Integer salaId,
+
+        @NotNull(message = "O usuário é obrigatório.")
+        Integer usuarioId,
+
+        @NotNull(message = "A data de início é obrigatória.")
+        LocalDateTime inicio,
+
+        @NotNull(message = "A data de término é obrigatória.")
+        LocalDateTime fim
+
 ) {}
