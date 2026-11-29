@@ -1,53 +1,374 @@
+
+/* ========================================
+   AGENDIX - SISTEMA DE RESERVAS
+   Identidade visual e estilos globais
+======================================== */
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* VARIÁVEIS */
+:root {
+    --primary: #5146d8;
+    --primary-dark: #4035b5;
+    --primary-light: #eeedff;
+
+    --background: #f5f6fc;
+    --surface: #ffffff;
+
+    --text: #25263a;
+    --text-muted: #85879b;
+
+    --border: #e7e8f0;
+
+    --success: #16a37b;
+    --danger: #e05260;
+
+    --radius: 14px;
+
+    --shadow:
+        0 4px 20px rgba(35, 35, 80, 0.05);
+}
+
+/* CONFIGURAÇÕES GERAIS */
 body {
-  font-family: Arial, sans-serif;
-  margin: 30px;
-  background: #f2f5f9;
-  color: #333;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
 }
 
-h1 {
-  color: #3a3a7a;
+a {
+    text-decoration: none;
+    color: inherit;
 }
 
-section {
-  background: white;
-  border-radius: 8px;
-  padding: 15px;
-  margin-bottom: 20px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+button,
+input,
+select {
+    font: inherit;
 }
 
-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 10px;
+/* CONTAINER */
+.container {
+    width: min(1100px, 92%);
+    margin: 0 auto;
 }
 
-input, button {
-  padding: 8px;
-  border-radius: 5px;
-  border: 1px solid #ccc;
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+.header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0;
 }
 
-button {
-  background-color: #3a3a7a;
-  color: white;
-  cursor: pointer;
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
 }
 
-button:hover {
-  background-color: #5555aa;
+.brand h1 {
+    color: var(--primary);
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
 }
 
-ul {
-  list-style-type: none;
-  padding: 0;
+.brand h1 span {
+    color: #a49cff;
 }
 
-li {
-  margin: 4px 0;
-  padding: 6px;
-  background: #eef;
-  border-radius: 4px;
+.brand p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* NAVEGAÇÃO */
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navigation a {
+    padding: 9px 16px;
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.navigation a:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+/* ========================================
+   APRESENTAÇÃO
+======================================== */
+
+main {
+    padding-top: 35px;
+    padding-bottom: 35px;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+    margin-bottom: 5px;
+}
+
+.welcome p {
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+/* ========================================
+   PAINÉIS
+======================================== */
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 20px;
+    transition: box-shadow 0.2s ease;
+}
+
+.panel:hover {
+    box-shadow: 0 7px 25px rgba(35, 35, 80, 0.08);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.section-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.section-header p {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* ========================================
+   FORMULÁRIOS
+======================================== */
+
+.form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--text);
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fcfcfe;
+    color: var(--text);
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.form-group input::placeholder {
+    color: #b2b3c2;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(81, 70, 216, 0.10);
+}
+
+/* ========================================
+   BOTÕES
+======================================== */
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: end;
+
+    min-height: 45px;
+    padding: 11px 20px;
+
+    background: var(--primary);
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    font-weight: 650;
+    font-size: 14px;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 12px rgba(81, 70, 216, 0.2);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(81, 70, 216, 0.3);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   LISTAS
+======================================== */
+
+.list-container {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.list-container h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 13px;
+}
+
+.data-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.data-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 13px 15px;
+
+    background: #f8f8fd;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.data-list li:hover {
+    background: var(--primary-light);
+    border-color: #dcd9ff;
+}
+
+/* ========================================
+   RODAPÉ
+======================================== */
+
+.footer {
+    border-top: 1px solid var(--border);
+    padding: 22px 15px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 700px) {
+
+    .header .container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navigation {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .navigation a {
+        padding: 8px 11px;
+    }
+
+    .welcome h2 {
+        font-size: 23px;
+    }
+
+    .panel {
+        padding: 19px;
+    }
+
+    .form {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .navigation {
+        gap: 3px;
+    }
+
+    .navigation a {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
 }
