@@ -1,47 +1,214 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <title>Agendix - Sistema de Reservas</title>
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Agendix: sistema de gerenciamento de salas, usuários e reservas.">
+
+    <title>Agendix | Sistema de Reservas</title>
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-  <h1>Agendix</h1>
-  <p>Gerencie Salas, Usuários e Reservas</p>
 
-  <section id="salas">
-    <h2>Salas</h2>
-    <form id="formSala">
-      <input type="text" id="nomeSala" placeholder="Nome da Sala" required>
-      <input type="number" id="capacidadeSala" placeholder="Capacidade" required>
-      <button type="submit">Adicionar Sala</button>
-    </form>
-    <ul id="listaSalas"></ul>
-  </section>
+    <header class="header">
+        <div class="container">
+            <div class="brand">
+                <h1>Agendix<span>.</span></h1>
+                <p>Organização inteligente de espaços.</p>
+            </div>
 
-  <section id="usuarios">
-    <h2>Usuários</h2>
-    <form id="formUsuario">
-      <input type="text" id="nomeUsuario" placeholder="Nome" required>
-      <input type="email" id="emailUsuario" placeholder="E-mail" required>
-      <input type="password" id="senhaUsuario" placeholder="Senha" required>
-      <button type="submit">Cadastrar Usuário</button>
-    </form>
-    <ul id="listaUsuarios"></ul>
-  </section>
+            <nav class="navigation" aria-label="Navegação principal">
+                <a href="#salas">Salas</a>
+                <a href="#usuarios">Usuários</a>
+                <a href="#reservas">Reservas</a>
+            </nav>
+        </div>
+    </header>
 
-  <section id="reservas">
-    <h2>Reservas</h2>
-    <form id="formReserva">
-      <input type="number" id="idSala" placeholder="ID da Sala" required>
-      <input type="number" id="idUsuario" placeholder="ID do Usuário" required>
-      <input type="datetime-local" id="inicioReserva" required>
-      <input type="datetime-local" id="fimReserva" required>
-      <button type="submit">Reservar</button>
-    </form>
-    <ul id="listaReservas"></ul>
-  </section>
+    <main class="container">
 
-  <script src="js/main.js"></script>
+        <section class="welcome">
+            <h2>Painel de gerenciamento</h2>
+            <p>Gerencie seus espaços, usuários e agendamentos em um só lugar.</p>
+        </section>
+
+        <!-- SALAS -->
+        <section id="salas" class="panel">
+
+            <div class="section-header">
+                <div>
+                    <h2>Salas</h2>
+                    <p>Cadastre e gerencie os espaços disponíveis.</p>
+                </div>
+            </div>
+
+            <form id="formSala" class="form">
+
+                <div class="form-group">
+                    <label for="nomeSala">Nome da sala</label>
+                    <input
+                        type="text"
+                        id="nomeSala"
+                        name="nomeSala"
+                        placeholder="Ex: Sala de reuniões"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="capacidadeSala">Capacidade</label>
+                    <input
+                        type="number"
+                        id="capacidadeSala"
+                        name="capacidadeSala"
+                        placeholder="Ex: 20"
+                        min="1"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    Adicionar sala
+                </button>
+
+            </form>
+
+            <div class="list-container">
+                <h3>Salas cadastradas</h3>
+                <ul id="listaSalas" class="data-list"></ul>
+            </div>
+
+        </section>
+
+        <!-- USUÁRIOS -->
+        <section id="usuarios" class="panel">
+
+            <div class="section-header">
+                <div>
+                    <h2>Usuários</h2>
+                    <p>Cadastre e gerencie os usuários do sistema.</p>
+                </div>
+            </div>
+
+            <form id="formUsuario" class="form">
+
+                <div class="form-group">
+                    <label for="nomeUsuario">Nome completo</label>
+                    <input
+                        type="text"
+                        id="nomeUsuario"
+                        name="nomeUsuario"
+                        placeholder="Digite o nome"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="emailUsuario">E-mail</label>
+                    <input
+                        type="email"
+                        id="emailUsuario"
+                        name="emailUsuario"
+                        placeholder="exemplo@email.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="senhaUsuario">Senha</label>
+                    <input
+                        type="password"
+                        id="senhaUsuario"
+                        name="senhaUsuario"
+                        placeholder="Digite uma senha"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    Cadastrar usuário
+                </button>
+
+            </form>
+
+            <div class="list-container">
+                <h3>Usuários cadastrados</h3>
+                <ul id="listaUsuarios" class="data-list"></ul>
+            </div>
+
+        </section>
+
+        <!-- RESERVAS -->
+        <section id="reservas" class="panel">
+
+            <div class="section-header">
+                <div>
+                    <h2>Reservas</h2>
+                    <p>Organize os agendamentos dos seus espaços.</p>
+                </div>
+            </div>
+
+            <form id="formReserva" class="form">
+
+                <div class="form-group">
+                    <label for="idSala">Sala</label>
+                    <select id="idSala" name="idSala" required>
+                        <option value="">Selecione uma sala</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="idUsuario">Usuário</label>
+                    <select id="idUsuario" name="idUsuario" required>
+                        <option value="">Selecione um usuário</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="inicioReserva">Data e horário de início</label>
+                    <input
+                        type="datetime-local"
+                        id="inicioReserva"
+                        name="inicioReserva"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="fimReserva">Data e horário de término</label>
+                    <input
+                        type="datetime-local"
+                        id="fimReserva"
+                        name="fimReserva"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    Confirmar reserva
+                </button>
+
+            </form>
+
+            <div class="list-container">
+                <h3>Reservas realizadas</h3>
+                <ul id="listaReservas" class="data-list"></ul>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Agendix © 2026 | Sistema de Gerenciamento de Reservas</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+
 </body>
 </html>
