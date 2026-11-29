@@ -1,4 +1,3 @@
-
 package com.felype.Agendix.exception;
 
 import org.springframework.http.HttpStatus;
