@@ -1,12 +1,8 @@
+
 package com.felype.Agendix.model;
 
 import jakarta.persistence.*;
-import java.util.Objects;
 
-/**
- * Entidade que representa uma sala de reunião ou espaço físico.
- * Contém atributos essenciais e validações de domínio para garantir consistence.
- */
 @Entity
 @Table(name = "salas")
 public class Sala {
@@ -24,32 +20,71 @@ public class Sala {
     @Column(nullable = false)
     private boolean ativa;
 
+    // Construtor protegido exigido pelo JPA
     protected Sala() {
-        // Construtor protegido exigido pelo JPA
     }
 
+    // Construtor para criação
     public Sala(String nome, int capacidade, boolean ativa) {
-        if (capacidade <= 0) {
-            throw new IllegalArgumentException("A capacidade deve ser positiva.");
-        }
-        this.nome = Objects.requireNonNull(nome, "O nome da sala é obrigatório.");
-        this.capacidade = capacidade;
+        setNome(nome);
+        setCapacidade(capacidade);
         this.ativa = ativa;
     }
 
+    // Construtor com ID
     public Sala(Integer id, String nome, int capacidade, boolean ativa) {
+        this.id = id;
+        setNome(nome);
+        setCapacidade(capacidade);
+        this.ativa = ativa;
     }
 
-    // ===== Re-gras de domínio =====
-    public void desativar() {
-        this.ativa = false;
-    }
+    // ===== Regras de domínio =====
 
     public void ativar() {
         this.ativa = true;
     }
 
+    public void desativar() {
+        this.ativa = false;
+    }
+
+    public void atualizarNome(String nome) {
+        setNome(nome);
+    }
+
+    public void atualizarCapacidade(int capacidade) {
+        setCapacidade(capacidade);
+    }
+
+    private void setNome(String nome) {
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException(
+                "O nome da sala é obrigatório."
+            );
+        }
+
+        if (nome.trim().length() > 100) {
+            throw new IllegalArgumentException(
+                "O nome da sala deve possuir no máximo 100 caracteres."
+            );
+        }
+
+        this.nome = nome.trim();
+    }
+
+    private void setCapacidade(int capacidade) {
+        if (capacidade <= 0) {
+            throw new IllegalArgumentException(
+                "A capacidade deve ser positiva."
+            );
+        }
+
+        this.capacidade = capacidade;
+    }
+
     // ===== Getters =====
+
     public Integer getId() {
         return id;
     }
