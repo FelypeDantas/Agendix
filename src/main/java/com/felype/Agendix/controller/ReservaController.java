@@ -4,13 +4,14 @@ import com.felype.Agendix.dto.CreateReservaRequest;
 import com.felype.Agendix.dto.ReservaDTO;
 import com.felype.Agendix.model.Reserva;
 import com.felype.Agendix.service.ReservaService;
+
 import jakarta.validation.Valid;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/v1/reservas")
@@ -18,37 +19,66 @@ public class ReservaController {
 
     private final ReservaService reservaService;
 
-    public ReservaController(ReservaService reservaService) { this.reservaService = reservaService; }
+    public ReservaController(ReservaService reservaService) {
+        this.reservaService = reservaService;
+    }
 
     @GetMapping
     public List<ReservaDTO> listar() {
-        return reservaService.listarTodas().stream()
-                .map(r -> new ReservaDTO(r.getId(), r.getSala().getId(), r.getUsuario().getId(), r.getInicio(), r.getFim(), r.getStatus()))
-                .collect(Collectors.toList());
+
+        return reservaService.listarTodas()
+                .stream()
+                .map(this::converterParaDTO)
+                .toList();
     }
 
     @GetMapping("/{id}")
     public ReservaDTO buscar(@PathVariable Integer id) {
-        Reserva r = reservaService.buscarPorId(id);
-        return new ReservaDTO(r.getId(), r.getSala().getId(), r.getUsuario().getId(), r.getInicio(), r.getFim(), r.getStatus());
+
+        Reserva reserva = reservaService.buscarPorId(id);
+
+        return converterParaDTO(reserva);
     }
 
     @PostMapping
-    public ResponseEntity<ReservaDTO> criar(@Valid @RequestBody CreateReservaRequest req) {
-        Reserva criado = reservaService.criarReserva(req.salaId(), req.usuarioId(), req.inicio(), req.fim());
-        ReservaDTO out = new ReservaDTO(criado.getId(), criado.getSala().getId(), criado.getUsuario().getId(), criado.getInicio(), criado.getFim(), criado.getStatus());
-        return ResponseEntity.created(URI.create("/api/v1/reservas/" + criado.getId())).body(out);
+    public ResponseEntity<ReservaDTO> criar(
+            @Valid @RequestBody CreateReservaRequest request) {
+
+        Reserva reserva = reservaService.criarReserva(
+                request.salaId(),
+                request.usuarioId(),
+                request.inicio(),
+                request.fim()
+        );
+
+        ReservaDTO dto = converterParaDTO(reserva);
+
+        URI location = URI.create(
+                "/api/v1/reservas/" + reserva.getId()
+        );
+
+        return ResponseEntity.created(location).body(dto);
     }
 
     @PostMapping("/{id}/cancelar")
     public ReservaDTO cancelar(@PathVariable Integer id) {
-        Reserva atualizado = reservaService.cancelarReserva(id);
-        return new ReservaDTO(atualizado.getId(), atualizado.getSala().getId(), atualizado.getUsuario().getId(), atualizado.getInicio(), atualizado.getFim(), atualizado.getStatus());
+
+        Reserva reserva = reservaService.cancelarReserva(id);
+
+        return converterParaDTO(reserva);
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> remover(@PathVariable Integer id) {
-        reservaService.remover(id);
-        return ResponseEntity.noContent().build();
+    private ReservaDTO converterParaDTO(Reserva reserva) {
+
+        return new ReservaDTO(
+                reserva.getId(),
+                reserva.getSala().getId(),
+                reserva.getSala().getNome(),
+                reserva.getUsuario().getId(),
+                reserva.getUsuario().getNome(),
+                reserva.getInicio(),
+                reserva.getFim(),
+                reserva.getStatus()
+        );
     }
 }
