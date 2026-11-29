@@ -1,39 +1,46 @@
+
 package com.felype.Agendix.repository;
 
 import com.felype.Agendix.model.Reserva;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
-/**
- * Repositório de reservas, com métodos personalizados para verificar conflitos e filtrar por sala/usuário.
- */
 @Repository
 public interface ReservaRepository extends JpaRepository<Reserva, Integer> {
 
-    /**
-     * Retorna todas as reservas associadas a uma determinada sala.
-     */
+    // Buscar todas as reservas de uma sala
     List<Reserva> findBySalaId(Integer salaId);
 
-    /**
-     * Retorna todas as reservas de um determinado usuário.
-     */
+    // Buscar todas as reservas de um usuário
     List<Reserva> findByUsuarioId(Integer usuarioId);
 
-    /**
-     * Busca reservas que se sobrepõem a um determinado intervalo de tempo.
-     * Ideal para verificar conflitos diretamente via banco.
-     * Intervalo semiaberto: [início, fim)
-     * - Fim == início é permitido
-     * - Início < fim é conflito
-     */
+    // Buscar reservas ativas de uma sala
+    List<Reserva> findBySalaIdAndStatus(
+            Integer salaId,
+            Reserva.Status status
+    );
+
+    // Buscar reservas ativas de um usuário
+    List<Reserva> findByUsuarioIdAndStatus(
+            Integer usuarioId,
+            Reserva.Status status
+    );
+
+    // Verificar conflitos de horário
     List<Reserva> findBySalaIdAndStatusAndInicioLessThanAndFimGreaterThan(
             Integer salaId,
             Reserva.Status status,
             LocalDateTime fim,
             LocalDateTime inicio
     );
+
+    // Contar reservas de uma sala
+    long countBySalaId(Integer salaId);
+
+    // Contar reservas de um usuário
+    long countByUsuarioId(Integer usuarioId);
 }
