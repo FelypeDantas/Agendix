@@ -1,12 +1,10 @@
+
 package com.felype.Agendix.model;
 
 import jakarta.persistence.*;
+
 import java.util.Objects;
 
-/**
- * Entidade que representa o usuário do sistema.
- * Um usuário pode criar reservas em salas disponíveis.
- */
 @Entity
 @Table(name = "usuarios")
 public class Usuario {
@@ -21,19 +19,25 @@ public class Usuario {
     @Column(nullable = false, unique = true, length = 120)
     private String email;
 
+    // Construtor protegido exigido pelo JPA
     protected Usuario() {
-        // Construtor protegido exigido pelo JPA
     }
 
+    // Construtor para criação de usuários
     public Usuario(String nome, String email) {
-        this.nome = Objects.requireNonNull(nome, "O nome é obrigatório.");
-        this.email = Objects.requireNonNull(email, "O e-mail é obrigatório.");
+        setNome(nome);
+        setEmail(email);
     }
 
+    // Construtor com ID, útil em situações específicas
     public Usuario(Integer id, String nome, String email) {
+        this.id = id;
+        setNome(nome);
+        setEmail(email);
     }
 
     // ===== Getters =====
+
     public Integer getId() {
         return id;
     }
@@ -46,9 +50,42 @@ public class Usuario {
         return email;
     }
 
+    // ===== Setters =====
+
+    public void setNome(String nome) {
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException(
+                "O nome é obrigatório."
+            );
+        }
+
+        if (nome.trim().length() > 100) {
+            throw new IllegalArgumentException(
+                "O nome deve possuir no máximo 100 caracteres."
+            );
+        }
+
+        this.nome = nome.trim();
+    }
+
+    public void setEmail(String email) {
+        if (email == null || email.isBlank()) {
+            throw new IllegalArgumentException(
+                "O e-mail é obrigatório."
+            );
+        }
+
+        if (email.trim().length() > 120) {
+            throw new IllegalArgumentException(
+                "O e-mail deve possuir no máximo 120 caracteres."
+            );
+        }
+
+        this.email = email.trim().toLowerCase();
+    }
+
     @Override
     public String toString() {
         return nome + " <" + email + ">";
     }
 }
-
